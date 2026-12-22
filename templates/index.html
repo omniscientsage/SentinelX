@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelX | Threat Intelligence</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #090a0d;
+            color: #d7d7dc;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #292a30;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 27px;
+            letter-spacing: 5px;
+            color: #e8e8ec;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        
+        .status {
+            color: #a7a7ad;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+        
+        .status span {
+            color: #a83b43;
+        }
+        
+        .nav-link {
+            color: #c47a82;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .nav-link:hover {
+            color: #e36b75;
+        }
+        
+        main {
+            max-width: 1050px;
+            margin: 75px auto;
+            padding: 0 25px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+        
+        .intro h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 38px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .intro p {
+            color: #85858d;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        
+        .stat-card {
+            background: #111217;
+            border: 1px solid #303139;
+            border-top: 2px solid #8e3039;
+            padding: 22px;
+        }
+        
+        .stat-card h3 {
+            font-size: 11px;
+            color: #85858d;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+        
+        .stat-card p {
+            font-family: 'Cinzel', serif;
+            font-size: 29px;
+            color: #e8e8ec;
+        }
+        
+        .stat-card.high p {
+            color: #e36b75;
+        }
+        
+        .stat-card.medium p {
+            color: #d9b46c;
+        }
+        
+        .stat-card.low p {
+            color: #79b99a;
+        }
+        
+        .panel {
+            background: #111217;
+            border: 1px solid #303139;
+            padding: 40px;
+            border-top: 2px solid #8e3039;
+            box-shadow: 0 15px 45px #00000080;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 14px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #a8a8b0;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+        
+        input {
+            flex: 1;
+            min-width: 0;
+            background: #090a0d;
+            border: 1px solid #383941;
+            padding: 17px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #a33b45;
+        }
+        
+        button {
+            background: #852d37;
+            border: 1px solid #a74650;
+            color: white;
+            padding: 0 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        button:hover {
+            background: #a13a45;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #090a0d;
+            border: 1px solid #383941;
+            border-top: 2px solid #8e3039;
+        }
+        
+        .result h2 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .result h3 {
+            font-family: 'Cinzel', serif;
+            color: #c4a0a3;
+            font-size: 15px;
+            letter-spacing: 2px;
+            margin: 25px 0 15px;
+        }
+        
+        .result hr {
+            border: 0;
+            border-top: 1px solid #303139;
+            margin: 25px 0;
+        }
+        
+        .result strong {
+            color: #e0c5c7;
+        }
+        
+        .result p {
+            margin: 10px 0;
+            color: #b7b7bf;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+        
+        .risk-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-left: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid;
+        }
+        
+        .risk-badge.low {
+            color: #79b99a;
+            border-color: #376b50;
+            background: #14251d;
+        }
+        
+        .risk-badge.medium {
+            color: #d9b46c;
+            border-color: #80652f;
+            background: #292216;
+        }
+        
+        .risk-badge.high {
+            color: #e36b75;
+            border-color: #8e3039;
+            background: #30151a;
+        }
+        
+        .risk-bar {
+            width: 100%;
+            height: 10px;
+            background: #292a30;
+            border: 1px solid #383941;
+            margin: 12px 0 22px;
+            overflow: hidden;
+        }
+        
+        .risk-fill {
+            height: 100%;
+            background: #a83b43;
+            transition: width 0.4s ease;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #25262d;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .breakdown-name {
+            color: #b7b7bf;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .breakdown-points {
+            color: #c4a0a3;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        
+        .triggered {
+            color: #e36b75;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .not-triggered {
+            color: #79b99a;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .error {
+            color: #e36b75;
+            margin-top: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #62626b;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+        
+        @media (max-width: 700px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            header {
+                padding: 20px 6%;
+            }
+            .header-right {
+                gap: 12px;
+            }
+            .status {
+                font-size: 9px;
+            }
+            .nav-link {
+                font-size: 10px;
+            }
+            main {
+                margin: 55px auto;
+            }
+            .input-row {
+                flex-direction: column;
+            }
+            button {
+                padding: 16px;
+            }
+            .intro h1 {
+                font-size: 27px;
+            }
+            .panel {
+                padding: 22px;
+            }
+            .breakdown-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">SENTINELX</div>
+
+        <div class="header-right">
+            <a href="/history" class="nav-link">ANALYSIS HISTORY →</a>
+            <div class="status"><span>●</span> SYSTEM ONLINE</div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h1>THREAT INTELLIGENCE</h1>
+            <p>IN THE DARK, EVERY SIGNAL MATTERS.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>TOTAL ANALYSES</h3>
+                <p>{{ stats.total }}</p>
+            </div>
+
+            <div class="stat-card high">
+                <h3>HIGH RISK</h3>
+                <p>{{ stats.high }}</p>
+            </div>
+
+            <div class="stat-card medium">
+                <h3>MEDIUM RISK</h3>
+                <p>{{ stats.medium }}</p>
+            </div>
+
+            <div class="stat-card low">
+                <h3>LOW RISK</h3>
+                <p>{{ stats.low }}</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <form method="POST">
+                <label for="url">TARGET URL FOR ANALYSIS</label>
+
+                <div class="input-row">
+                    <input type="text" id="url" name="url" placeholder="https://example.com" required>
+
+                    <button type="submit">ANALYZE</button>
+                </div>
+            </form>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %} {% if result %}
+
+            <div class="result">
+
+                <h2>ANALYSIS REPORT</h2>
+
+                <p>
+                    <strong>URL:</strong> {{ result.url }}
+                </p>
+
+                <p>
+                    <strong>Risk Level:</strong>
+                    <span class="risk-badge {{ result.risk.level|lower }}">
+                        {{ result.risk.level }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Risk Score:</strong> {{ result.risk.score }}/100
+                </p>
+
+                <div class="risk-bar" role="progressbar" aria-label="Estimated URL risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ result.risk.score }}">
+                    <div class="risk-fill" style="width: {{ result.risk.score }}%;"></div>
+                </div>
+
+                <hr>
+
+                <h3>URL FEATURES</h3>
+
+                <p>
+                    <strong>Hostname:</strong> {{ result.features.hostname }}
+                </p>
+
+                <p>
+                    <strong>HTTPS Enabled:</strong> {{ "Yes" if result.features.uses_https else "No" }}
+                </p>
+
+                <p>
+                    <strong>Uses IP Address:</strong> {{ "Yes" if result.features.uses_ip_address else "No" }}
+                </p>
+
+                <p>
+                    <strong>Subdomain Count:</strong> {{ result.features.subdomain_count }}
+                </p>
+
+                <p>
+                    <strong>URL Length:</strong> {{ result.features.url_length }}
+                </p>
+
+                <p>
+                    <strong>Suspicious Keywords:</strong> {{ "Yes" if result.features.has_suspicious_words else "No" }}
+                </p>
+
+                <hr>
+
+                <h3>RISK SCORE BREAKDOWN</h3>
+
+                {% for item in result.risk.breakdown %}
+
+                <div class="breakdown-item">
+
+                    <div class="breakdown-name">
+                        {{ item.indicator }}
+
+                        <div>
+                            {% if item.triggered %}
+                            <span class="triggered">TRIGGERED</span> {% else %}
+                            <span class="not-triggered">NOT DETECTED</span> {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="breakdown-points">
+                        +{{ item.points }} PTS
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <h3>RISK INDICATORS</h3>
+
+                {% if result.risk.indicators %} {% for indicator in result.risk.indicators %}
+                <p>• {{ indicator }}</p>
+                {% endfor %} {% else %}
+
+                <p>No suspicious indicators detected.</p>
+
+                {% endif %}
+
+                <p style="color: #85858d; font-size: 12px; margin-top: 25px;">
+                    Risk scores are heuristic estimates, not proof that a URL is safe or malicious. HTTPS alone does not guarantee that a website is trustworthy.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        SENTINELX // CYBER THREAT INTELLIGENCE
+    </footer>
+
+</body>
+
+</html>

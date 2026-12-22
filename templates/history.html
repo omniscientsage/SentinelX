@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelX | Analysis History</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090a0d;
+            color: #d7d7dc;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #292a30;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 27px;
+            letter-spacing: 5px;
+        }
+
+        a {
+            color: #c47a82;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e36b75;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 0 25px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #85858d;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .panel {
+            background: #111217;
+            border: 1px solid #303139;
+            border-top: 2px solid #8e3039;
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 17px 14px;
+            text-align: left;
+            border-bottom: 1px solid #303139;
+            font-size: 13px;
+        }
+
+        th {
+            color: #c4a0a3;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: #b7b7bf;
+        }
+
+        .risk {
+            font-weight: 600;
+        }
+
+        .low {
+            color: #79b99a;
+        }
+
+        .medium {
+            color: #d9b46c;
+        }
+
+        .high {
+            color: #e36b75;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #85858d;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #62626b;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 21px;
+            }
+
+            main {
+                margin: 45px auto;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">SENTINELX</div>
+        <a href="/">BACK TO ANALYZER</a>
+    </header>
+
+    <main>
+
+        <h1>ANALYSIS HISTORY</h1>
+
+        <p class="subtitle">
+            PREVIOUS URL ANALYSIS RECORDS
+        </p>
+
+        <section class="panel">
+
+            {% if records %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>URL</th>
+                        <th>HOSTNAME</th>
+                        <th>RISK SCORE</th>
+                        <th>RISK LEVEL</th>
+                        <th>DATE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.url }}</td>
+                        <td>{{ record.hostname }}</td>
+                        <td>{{ record.risk_score }}/100</td>
+                        <td class="risk {{ record.risk_level|lower }}">
+                            {{ record.risk_level }}
+                        </td>
+                        <td>{{ record.analyzed_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <p class="empty">No analysis records found.</p>
+
+            {% endif %}
+
+        </section>
+
+        <a href="/" class="back">← Return to SentinelX</a>
+
+    </main>
+
+    <footer>
+        SENTINELX // CYBER THREAT INTELLIGENCE
+    </footer>
+
+</body>
+</html>
