@@ -134,4 +134,18 @@ Further improvements and enhancements are planned.
 
 **Pranav Shetty P**
 
+## Screenshots
+
+### Dashboard
+![SentinelX Dashboard](docs/screenshots/dashboard.png)
+
+### URL Analysis Result
+![Analysis Result](docs/screenshots/analysis-result.png)
+
+### Analysis Details
+![Analysis Details](docs/screenshots/analysis-details.png)
+
+### Analysis History
+![Analysis History](docs/screenshots/history.png)
+
 
